@@ -1,11 +1,10 @@
-
 h2.  But first ....
 
 GHC 6.12 is new.  At least, on 2 Feb 2010 it's new.  While the Haskell community is doing a good job of making the installation and use of Haskell increasingly easier, things are still rough on the cutting edge.  The Haskell Platform, for example, is still primed for GHC 6.10.
 
-But things change.  What did or did not work one day may be quite different the next.  As you read these notes, please keep in mind that they may aged poorly.  Do a bit of Googling to see what's new before jumping in with the steps described here.  Long-term, GHC 6.12 and all it's playmates is expected to Just Work.  In the meantime, some workarounds are needed.  
+But things change.  What did or did not work one day may be quite different the next.  As you read these notes, please keep in mind that they may age poorly.  Do a bit of Googling to see what's new before jumping in with the steps described here.  Long-term, GHC 6.12 and all it's playmates is expected to Just Work.  In the meantime, some workarounds are needed.  
 
-If youfind that any informaion here is wrong or out-of-date, please add a comment.
+If you find that any information here is wrong or out-of-date, please add a comment.
 
 h2. Getting to GHC 6.12
 
@@ -46,11 +45,12 @@ Because I've found myself have to build/rebuild/remove, etc packages while tryin
 
 BTW, here's something you will eventual get to know quite well:
 
-
+bc.
         runhaskell  Setup.hs clean
         runhaskell  Setup.hs configure --user
         runhaskell  Setup.hs build
         runhaskell  Setup.hs install
+
 
 You'll need this for each package you install from source.
 
@@ -65,3 +65,15 @@ The Ruby  Hubris code relies on the Haskell code, "Hubris-Haskell":http://github
 That code depends on having  GHC 6.12 and the @c2hs@ package.
 
 Right now (17 Feb 2010) c2hs does not build under GHC 6.12.1.  Very sad.  This will no doubt be corrected, but for the time being you need to install this package before upgrading to GHC 6.12
+
+The cabal binary gets installed to @PATH=$PATH:~/.cabal/bin@  (NOTE: It does if you use the  @--user@ option ...)
+
+You need to update your PATH value to account for this
+
+bc. 
+PATH=$PATH:~/.cabal/bin
+export PTH
+
+With your fresh cabal install in place, run 
+
+         cabate  update
