@@ -100,4 +100,17 @@ I *believe* it is safe to try either.    I would suggest doing  a local install 
 
 h4. From source
 
-Using  @ghc-6.12.1-src.tar.bz2@, unpack the code.  Rename the resulting source dir to somthing that identifies it as the source version.
+Using  @ghc-6.12.1-src.tar.bz2@, unpack the code.  Rename the resulting source dir to something that identifies it as the source version (if you think you will also be trying the binary install).
+
+I tend to make little scripts for various installs.  This is one for installing GHC
+
+bc.
+make clean
+sh boot
+./configure --prefix=$HOME/ghc/ghc-6.12.1 --enable-shared
+make -j 2
+
+
+Note: The parameters passed to @make@ are for the number of CPUs I have. I have not been able to find any documentation on this though.  
+
+The build takes some time.  Like, a lot of some time.
