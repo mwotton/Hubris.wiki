@@ -98,6 +98,8 @@ You have a choice of install binaries, or using source code.  What's the differe
 
 I *believe* it is safe to try either.    I would suggest doing  a local install to a home directory, so that if you decide to blow it away it is easier to remove. 
 
+Note: When I went ot grab the  6.12 source I saw that GHC 6.12  required cabal-install 0.8.  (Not to install GHC, but once you had GHC 6.12 you would need the newer cabal-install).  I opted to upgrade my cabal-install before installing GHC 6.12.1.  it seems OK.
+
 h4. From source
 
 Using  @ghc-6.12.1-src.tar.bz2@, unpack the code.  Rename the resulting source dir to something that identifies it as the source version (if you think you will also be trying the binary install).
