@@ -21,6 +21,8 @@ Here's what seems to work, to get a proper GHC 6.12 running that works nice with
 * Install cabal and cabal-install from source packages.
 ** See http://www.haskell.org/cabal/download.html
 
+(Note: That page does not link to the latest @cabal-install@, a fact I did not realize until later in my install process.  GHC 6.12 requires cabal-install version  0.8.x.  Oddly enough, the GHC 6.12 page links to a page that also does not link to the correct cabal-install. :(.  You can find it on "HackageDB":http://hackage.haskell.org/package/cabal-install  Whether it is good or bad to just install this latest version of cabal-install with GHC 6.10, I do not know. See below for what was done.)
+
 When you install cabal-install you'll discover that is has some prerequisite, such as the  Haskell zlib and  HTTP packages.
 
 HTTP is it's own prerequisites, and they are fussy about order. So you really need to install:
@@ -86,3 +88,6 @@ Now install @c2hs@
 Cabal is (I think) supposed to resolve dependencies, but it seems to miss them at times.  If you have trouble getting a package installed, note what dependencies it wants and grab those.
 
 Know, too, that sometimes a package fails to install via cabal, but grabbing the package code from hackagedb and installing by hand works just fine.  (Refer to the set of @runhaskell Setup.hs ...@ steps above)
+
+
+h2. GHC 6.12
