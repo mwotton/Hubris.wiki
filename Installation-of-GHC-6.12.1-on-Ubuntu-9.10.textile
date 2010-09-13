@@ -91,3 +91,7 @@ Know, too, that sometimes a package fails to install via cabal, but grabbing the
 
 
 h2. GHC 6.12
+
+Go grab the "code.":http://www.haskell.org/ghc/download_ghc_6_12_1.html
+
+You have a choice of install binaries, or using source code.
