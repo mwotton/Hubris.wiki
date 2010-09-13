@@ -45,7 +45,8 @@ Because I've found myself have to build/rebuild/remove, etc packages while tryin
 
 BTW, here's something you will eventual get to know quite well:
 
-bc.
+
+bc. 
 runhaskell  Setup.hs clean
 runhaskell  Setup.hs configure --user
 runhaskell  Setup.hs build
