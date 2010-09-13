@@ -1,0 +1,52 @@
+This script worked for me on a completely fresh install of Ubuntu 10.04. 
+
+It might work too if you replace references to ruby 1.8 with 1.9, but I haven't tested that.
+
+At the time, HEAD for Hubris was "this":http://github.com/mwotton/Hubris/commit/1a924ff4ff9c91f71aa49b6e779c6392f90d101a and for Hubris-Haskell it was "this":http://github.com/mwotton/Hubris-Haskell/commit/b4db1f1ce12fc03bb23ca9f3be519973051691e4 .
+
+<pre>
+<code>
+set -o xtrace
+set -o errexit
+
+sudo aptitude install ruby1.8 ruby-dev rubygems1.8 cabal-install git-core
+
+cabal update
+
+export PATH=$HOME/.cabal/bin:$HOME/.gem/ruby/1.8/bin:$PATH
+
+cabal install --user --enable-shared alex happy 
+cabal install --user --enable-shared language-c c2hs hint
+
+gem install rake open4 rspec
+
+git clone http://github.com/mwotton/Hubris-Haskell.git
+git clone http://github.com/mwotton/Hubris.git
+
+cd Hubris-Haskell
+
+sed -i 's/: ruby\>/: ruby1.8/g' hubris.cabal
+
+export RUBY_INCLUDE_DIR=$(dpkg --listfiles ruby1.8-dev | grep ruby.h | xargs dirname)
+
+mkdir -p dist/build/autogen
+cat <<EOS >dist/build/autogen/Includes.hs
+module Includes where
+extraIncludeDirs=["$RUBY_INCLUDE_DIR"]
+EOS
+
+cabal install --user --enable-shared --extra-include-dirs=$RUBY_INCLUDE_DIR --extra-lib-dirs=/usr/lib/
+
+cd ../Hubris/ext/stub
+ruby1.8 extconf.rb
+make
+
+sudo mkdir /var/hubris -m740
+sudo chown -R $(whoami): /var/hubris
+sudo chmod 740 /var/hubris
+
+cd ../..
+spec spec/*_spec.rb
+
+</code>
+</pre>
