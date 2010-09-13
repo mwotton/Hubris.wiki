@@ -1,4 +1,16 @@
+
+h2.  But first ....
+
+GHC 6.12 is new.  At least, on 2 Feb 2010 it's new.  While the Haskell community is doing a good job of making the installation and use of Haskell increasingly easier, things are still rough on the cutting edge.  The Haskell Platform, for example, is still primed for GHC 6.10.
+
+But things change.  What did or did not work one day may be quite different the next.  As you read these notes, please keep in mind that they may aged poorly.  Do a bit of Googling to see what's new before jumping in with the steps described here.  Long-term, GHC 6.12 and all it's playmates is expected to Just Work.  In the meantime, some workarounds are needed.  
+
+If youfind that any informaion here is wrong or out-of-date, please add a comment.
+
+h2. Getting to GHC 6.12
+
 Hubris requires GHC 6.12.n.  The current n is 1.
+
 
 The current Ubuntu is 9.10, and the apt-get repos only offer 6.10.
 
