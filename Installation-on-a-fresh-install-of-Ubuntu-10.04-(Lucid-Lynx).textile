@@ -1,4 +1,4 @@
-This script worked for me on a completely fresh install of Ubuntu 10.04. 
+This script worked for me on a completely fresh install of 64bit Ubuntu 10.04. 
 
 It might work too if you replace references to ruby 1.8 with 1.9, but I haven't tested that.
 
