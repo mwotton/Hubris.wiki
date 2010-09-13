@@ -1,1 +1,3 @@
-Welcome to the Hubris wiki!
+Some examples:
+
+http://github.com/larrytheliquid/neurosis has a slightly meatier example of a Sinatra web app using Haskell internally.
