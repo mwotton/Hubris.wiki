@@ -1,6 +1,8 @@
 h2.  But first ....
 
-GHC 6.12 is new.  At least, on 2 Feb 2010 it's new.  While the Haskell community is doing a good job of making the installation and use of Haskell increasingly easier, things are still rough on the cutting edge.  The Haskell Platform, for example, is still primed for GHC 6.10.
+GHC 6.12 is new.  As of 6 April 2010 it's part of the Haskell Platform, but there are still some quirks (e.g. it appears that the Snow Leopard install will not create shared objects).  
+
+While the Haskell community is doing a good job of making the installation and use of Haskell increasingly easier, things are still rough on the cutting edge.  The Haskell Platform, for example, is still primed for GHC 6.10.
 
 But things change.  What did or did not work one day may be quite different the next.  As you read these notes, please keep in mind that they may age poorly.  Do a bit of Googling to see what's new before jumping in with the steps described here.  Long-term, GHC 6.12 and all it's playmates is expected to Just Work.  In the meantime, some workarounds are needed.  
 
@@ -9,7 +11,6 @@ If you find that any information here is wrong or out-of-date, please add a comm
 h2. Getting to GHC 6.12
 
 Hubris requires GHC 6.12.n.  The current n is 1.
-
 
 The current Ubuntu is 9.10, and the apt-get repos only offer 6.10.
 
@@ -134,3 +135,29 @@ Some important things to know:
 
 * You have to have built your ruby with the shared option, since Haskell-Hubris will look for @libruby.so@
 * You may have to tweak the Haskell-Hubris files, unless they've been updated.
+
+h3.  One Approach Rhat Worked More Than Once
+
+Download the "hubris cabal package":http://hackage.haskell.org/package/hubris
+
+Unpack it and cd into the source directory.
+
+Delete Includes.hs
+
+Run these commands (I ended up putting this into  a shell script file since I initially had to tweak it a bit until it workd):
+
+
+bc. 
+runhaskell Setup.hs clean
+runhaskell Setup.hs configure --enable-shared --user  \ 
+    --extra-include-dirs=/usr/local/lib/ruby/1.8/i686-linux \ 
+    --extra-include-dirs=/usr/local/lib/  \ 
+    --extra-lib-dirs=/usr/local/lib/
+runhaskell Setup.hs build
+# runhaskell Setup.hs install
+
+You will likely have to alter this to use the correct paths for your Ruby libs and headers.
+
+Once  you are sure this is working you can uncomment the last line to complete the installation.
+
+Note that this is based off the assumption you have been installing packages to your own user location. I (James) have found that to be handy when I need to poke around or remove things.
