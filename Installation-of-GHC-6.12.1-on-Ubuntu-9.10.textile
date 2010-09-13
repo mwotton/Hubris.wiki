@@ -136,7 +136,7 @@ Some important things to know:
 * You have to have built your ruby with the shared option, since Haskell-Hubris will look for @libruby.so@
 * You may have to tweak the Haskell-Hubris files, unless they've been updated.
 
-h3.  One Approach Rhat Worked More Than Once
+h3.  One Approach That Worked More Than Once
 
 Download the "hubris cabal package":http://hackage.haskell.org/package/hubris
 
