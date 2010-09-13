@@ -1,5 +1,7 @@
 This is still a bit sketchy - compiler patches need to be applied. I would recommend using a linux VM for the moment for minimal hair-pulling, as I haven't tested these steps for a while. More wiki-gardening required.
 
+It looks like the haskell team is working on the dynamic library/mac os x problem for the 6.12.3 Haskell release (see http://hackage.haskell.org/trac/ghc/ticket/3550). Though, as of 4/19/10, no date has been set for release (http://hackage.haskell.org/trac/ghc/roadmap).
+
 That said, if you're determined it _is_ possible to get working on Mac, you just need a few patches.
 First, get c2hs installed with GHC 6.10 (as it's currently broken on 6.12)
 
