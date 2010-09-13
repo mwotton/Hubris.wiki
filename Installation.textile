@@ -1,0 +1,1 @@
+*Note that you may find old references to JHC laying around. GHC 6.12 included support for shared libraries, so the current version of Hubris uses GHC, a more mature and common Haskell compiler.*
