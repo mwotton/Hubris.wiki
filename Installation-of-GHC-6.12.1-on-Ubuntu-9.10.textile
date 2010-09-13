@@ -21,3 +21,22 @@ HTTP is it's own prerequisites, and they are fussy about order. So you really ne
 * HTTP
 
 Look for these on "HackageDB":http://hackage.haskell.org/packages/archive/pkg-list.html
+
+== Note ==
+
+The cabal-install source comes with a script called bootstrap.sh.  This is supposed to download and install the required libs.
+It was not working for me (James Britt), and I had to manually install some packages (such as parsec).
+
+Here's the catch:  cabal is similar to Ruby's rubygems and allows for installing packages either for system-wide use, or for the current user.
+
+Because I've found myself have to build/rebuild/remove, etc packages while trying out various GHC setups, I've come to prefer having all packages installed for myself (user), and not system-wide.  The bootstrap,sh script complains about missing parsec.  I had installed that by hand, and installed it using the --user option, but bootstrap.sh did not find it.   So I installed all the reuqired libraires by hand, and then installed cabal-install by hand as well.
+
+BTW, here's something you will eventual get to know quite well:
+
+
+    runhaskell  Setup.hs clean
+    runhaskell  Setup.hs configure --user
+    runhaskell  Setup.hs build
+    runhaskell  Setup.hs install
+
+You'll need this for each package you install from source.
