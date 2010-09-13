@@ -4,11 +4,11 @@ GHC's release process is centered around co-releases with a standard set of usef
 
 EDIT: an alternative to installing c2hs with 6.10 is to patch it. If you have a working setup of cabal with ghc 6.12, this should do the trick:
 
-  wget http://old.nabble.com/attachment/27588845/0/04_ghc6-6.12.diff
-  cabal unpack c2hs
-  cd c2hs-$VERSION
-  patch -p1 < ../04_ghc6-6.12.diff
-  cabal install
+bc.  wget http://old.nabble.com/attachment/27588845/0/04_ghc6-6.12.diff
+ cabal unpack c2hs
+ cd c2hs-$VERSION
+ patch -p1 < ../04_ghc6-6.12.diff
+ cabal install
 
 [[Installation of GHC 6.12.1 on Ubuntu 9.10]]
 [[Installation of GHC 6.12.1 on Mac OS X]]
