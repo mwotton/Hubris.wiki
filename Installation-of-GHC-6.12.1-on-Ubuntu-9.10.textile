@@ -131,33 +131,4 @@ h2.  ... then Hubris-Haskell
 
 You'll need to install "Hubris-Haskell":http://github.com/mwotton/Hubris-Haskell now
 
-Some important things to know:
-
-* You have to have built your ruby with the shared option, since Haskell-Hubris will look for @libruby.so@
-* You may have to tweak the Haskell-Hubris files, unless they've been updated.
-
-h3.  One Approach That Worked More Than Once
-
-Download the "hubris cabal package":http://hackage.haskell.org/package/hubris
-
-Unpack it and cd into the source directory.
-
-Delete Includes.hs
-
-Run these commands (I ended up putting this into  a shell script file since I initially had to tweak it a bit until it workd):
-
-
-bc. 
-runhaskell Setup.hs clean
-runhaskell Setup.hs configure --enable-shared --user  \ 
-    --extra-include-dirs=/usr/local/lib/ruby/1.8/i686-linux \ 
-    --extra-include-dirs=/usr/local/lib/  \ 
-    --extra-lib-dirs=/usr/local/lib/
-runhaskell Setup.hs build
-# runhaskell Setup.hs install
-
-You will likely have to alter this to use the correct paths for your Ruby libs and headers.
-
-Once  you are sure this is working you can uncomment the last line to complete the installation.
-
-Note that this is based off the assumption you have been installing packages to your own user location. I (James) have found that to be handy when I need to poke around or remove things.
+See [[InstallingHubrisHaskell]]
