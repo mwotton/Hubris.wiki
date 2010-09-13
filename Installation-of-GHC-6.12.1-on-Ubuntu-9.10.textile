@@ -46,10 +46,10 @@ Because I've found myself have to build/rebuild/remove, etc packages while tryin
 BTW, here's something you will eventual get to know quite well:
 
 bc.
-        runhaskell  Setup.hs clean
-        runhaskell  Setup.hs configure --user
-        runhaskell  Setup.hs build
-        runhaskell  Setup.hs install
+runhaskell  Setup.hs clean
+runhaskell  Setup.hs configure --user
+runhaskell  Setup.hs build
+runhaskell  Setup.hs install
 
 
 You'll need this for each package you install from source.
@@ -72,8 +72,16 @@ You need to update your PATH value to account for this
 
 bc. 
 PATH=$PATH:~/.cabal/bin
-export PTH
+export PATH
 
-With your fresh cabal install in place, run 
+With your fresh cabal install in place, run   @cabal update@
 
-         cabate  update
+(You may find that there is a newer version of cabal-install you can install using your new cabal.)
+
+Now install @c2hs@
+
+... but first, install @language-c@.   But *firster*, install @happy@.  Then @alex@
+
+Cabal is (I think) supposed to resolve dependencies, but it seems to miss them at times.  If you have trouble getting a package installed, note what dependencies it wants and grab those.
+
+Know, too, that sometimes a package fails to install via cabal, but grabbing the package code from hackagedb and installing by hand works just fine.  (Refer to the set of @runhaskell Setup.hs ...@ steps above)
