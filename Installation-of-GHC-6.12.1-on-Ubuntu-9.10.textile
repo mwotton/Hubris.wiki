@@ -116,3 +116,13 @@ make -j 2
 Note: The parameters passed to @make@ are for the number of CPUs I have. I have not been able to find any documentation on this though.  
 
 The build takes some time.  Like, a lot of some time.
+
+
+h2.  ... then Hubris-Haskell
+
+You'll need to install "Hubris-Haskell":http://github.com/mwotton/Hubris-Haskell now
+
+Some important things to know:
+
+* You have to have built your ruby with the shared option, since Haskell-Hubris will look for @libruby.so@
+* You may have to tweak the Haskell-Hubris files, unless they've been updated.
