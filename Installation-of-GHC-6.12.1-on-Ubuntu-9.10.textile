@@ -94,4 +94,10 @@ h2. GHC 6.12
 
 Go grab the "code.":http://www.haskell.org/ghc/download_ghc_6_12_1.html
 
-You have a choice of install binaries, or using source code.
+You have a choice of install binaries, or using source code.  What's the difference? That's a good question.  I believe I have this working using the binaries, but it seems that using generic binaries may not give you the best options for multicore machines.  (Haskell experts, please step in!)
+
+I *believe* it is safe to try either.    I would suggest doing  a local install to a home directory, so that if you decide to blow it away it is easier to remove. 
+
+h4. From source
+
+Using  @ghc-6.12.1-src.tar.bz2@, unpack the code.  Rename the resulting source dir to somthing that identifies it as the source version.
