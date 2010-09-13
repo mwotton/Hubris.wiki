@@ -2,6 +2,10 @@
 
 These steps are for Ubuntu 9.10.   They may work for other 'nixy environments.
 
+You also need to be using GHC 6.12, compiled to allow creating shared objects.
+
+See [[installation-of-ghc-6121-on-ubuntu-910]] for some details.
+
 Some important things to know:
 
 * You have to have built your ruby with the shared option, since Haskell-Hubris will look for @libruby.so@
