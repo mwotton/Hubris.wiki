@@ -131,4 +131,4 @@ h2.  ... then Hubris-Haskell
 
 You'll need to install "Hubris-Haskell":http://github.com/mwotton/Hubris-Haskell now
 
-See [[InstallingHubrisHaskell]]
+See [[Installing Hubris-Haskell]]
