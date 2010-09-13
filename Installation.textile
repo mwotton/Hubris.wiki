@@ -3,3 +3,4 @@
 GHC's release process is centered around co-releases with a standard set of useful packages called the "Haskell Platform.":http://hackage.haskell.org/platform/ Because of this GHC 6.12 is considered more of a development release while library owners catch up to support it. For this reason, when installing Hubris you must first install c2hs with GHC 6.10 (as it is not yet supported in 6.12). After that continue installing the rest of Hubris 6.12.
 
 [[Installation of GHC 6.12.1 on Ubuntu 9.10]]
+[[Installation of GHC 6.12.1 on Mac OS X]]
