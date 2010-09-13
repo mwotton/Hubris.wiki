@@ -25,7 +25,7 @@ Here's what seems to work, to get a proper GHC 6.12 running that works nice with
 
 When you install cabal-install you'll discover that is has some prerequisite, such as the  Haskell zlib and  HTTP packages.
 
-HTTP is it's own prerequisites, and they are fussy about order. So you really need to install:
+HTTP has it's own prerequisites, and they are fussy about order. So you really need to install:
 
 * zlib
 * mtl
@@ -40,6 +40,8 @@ h3.  Note
 
 The cabal-install source comes with a script called bootstrap.sh.  This is supposed to download and install the required libs.
 It was not working for me (James Britt), and I had to manually install some packages (such as parsec).
+
+NOTE: On trying this again later on I edited bootstrap.sh so that it passed @--user@ as some extra params to @Setup.hs@  and it worked much better.  Still had to install @time@ by hand, though, then re-run @bootstrap.sh@.
 
 Here's the catch:  cabal is similar to Ruby's rubygems and allows for installing packages either for system-wide use, or for the current user.
 
@@ -106,16 +108,22 @@ Using  @ghc-6.12.1-src.tar.bz2@, unpack the code.  Rename the resulting source d
 
 I tend to make little scripts for various installs.  This is one for installing GHC
 
-bc.
+bc. 
 make clean
 sh boot
 ./configure --prefix=$HOME/ghc/ghc-6.12.1 --enable-shared
 make -j 2
 
 
+NOTE: If you copy-n-paste from this Web page then you may get borked by how this dopey Wiki software converts a double-hyphen to an em-dash character.
+
 Note: The parameters passed to @make@ are for the number of CPUs I have. I have not been able to find any documentation on this though.  
 
 The build takes some time.  Like, a lot of some time.
+
+
+
+YET ANOTHER NOTE:  YOu may need to do @sudo apt-get install libtool@ if you get an error about "Can't exec libtoolize"
 
 
 h2.  ... then Hubris-Haskell
