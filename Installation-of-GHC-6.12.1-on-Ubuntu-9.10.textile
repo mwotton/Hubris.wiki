@@ -8,3 +8,4 @@ Here's what seems to work, to get a proper GHC 6.12 running that works nice with
 
 * Install GHC 6.10 via apt-get
 * Install cabal and cabal-install from source packages.
+** See http://www.haskell.org/cabal/download.html
