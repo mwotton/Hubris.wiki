@@ -1,0 +1,10 @@
+Hubris requires GHC 6.12.n.  The current n is 1.
+
+The current Ubuntu is 9.10, and the apt-get repos only offer 6.10.
+
+That's OK, because (at the moment), there is a required lib that only installs under GHC 6.10.
+
+Here's what seems to work, to get a proper GHC 6.12 running that works nice with Hubris:
+
+* Install GHC 6.10 via apt-get
+* Install cabal and cabal-install from source packages.
