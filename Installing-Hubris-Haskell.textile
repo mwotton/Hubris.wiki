@@ -11,7 +11,7 @@ Some important things to know:
 * You have to have built your ruby with the shared option, since Haskell-Hubris will look for @libruby.so@
 * You may have to tweak the Haskell-Hubris files, unless they've been updated.
 
-The ultimate goal is that this package cna be installed via a simple @cabal install hubris@  invocation.  In the meantime you need to work with the source files.
+The ultimate goal is that this package can be installed via a simple @cabal install hubris@  invocation.  In the meantime you need to work with the source files.
 
 That means getting source code.  You can fetch from the GitHub repo, or download the cabal package and unbundle it.
 
