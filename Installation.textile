@@ -1,14 +1,11 @@
 *Note that you may find old references to JHC laying around. GHC 6.12 included support for shared libraries, so the current version of Hubris uses GHC, a more mature and common Haskell compiler.*
 
-GHC's release process is centered around co-releases with a standard set of useful packages called the "Haskell Platform.":http://hackage.haskell.org/platform/ Because of this GHC 6.12 is considered more of a development release while library owners catch up to support it. For this reason, when installing Hubris you must first install c2hs with GHC 6.10 (as it is not yet supported in 6.12). After that continue installing the rest of Hubris 6.12.
+Hubris requires that ruby has been built with dynamic libraries. The latest version of RVM does this, earlier ones may not. Unfortunately, because GHC only produces i386 executables on Mac, the libruby.dylib must also be an i386 library.
 
-EDIT: an alternative to installing c2hs with 6.10 is to patch it. If you have a working setup of cabal with ghc 6.12, this should do the trick:
+You can test this by running "file /path/to/libruby.dylib" - it should say it's i386, not x86_64. RVM will build an i386 lib for you with this incantation:
 
-bc.  wget http://old.nabble.com/attachment/27588845/0/04_ghc6-6.12.diff
- cabal unpack c2hs
- cd c2hs-$VERSION
- patch -p1 < ../04_ghc6-6.12.diff
- cabal install
+    rvm_archflags="-arch i386" CFLAGS="-arch i386" LDFLAGS="-arch i386" rvm install 1.9.2 --patch osx-arch-fix; 
+
 
 [[Installation of GHC 6.12.1 on Ubuntu 9.10]]
 [[Installation of GHC 6.12.1 on Mac OS X]]
