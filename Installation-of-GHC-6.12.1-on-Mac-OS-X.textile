@@ -29,7 +29,7 @@ Then the Ruby side
 
     # only if you haven't got gemcutter yet
     sudo gem install gemcutter
-    sudo gem tumble
+    sudo gem install tumble
 
     # and the actual package
     sudo gem install rake rspec open4
